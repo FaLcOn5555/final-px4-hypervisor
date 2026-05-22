@@ -1,0 +1,23 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Hypervisor Markers
+      Enabled: true
+      Topic:
+        Value: /hypervisor/visualization
+    - Class: rviz_default_plugins/LaserScan
+      Name: Hypervisor LiDAR
+      Enabled: true
+      Topic:
+        Value: /hypervisor/lidar_scan
+  Fixed Frame: map

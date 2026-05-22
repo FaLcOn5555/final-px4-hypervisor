@@ -1,0 +1,22 @@
+# ROS 2 generated folders
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Colcon/test artifacts
+.pytest_cache/
+*.egg-info/
+
+# Editor/system files
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
