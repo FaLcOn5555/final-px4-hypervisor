@@ -1,0 +1,44 @@
+name: PX4 Drone Hypervisor CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  regression-test:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup ROS 2 Humble
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: humble
+
+      - name: Install build and test tools
+        run: |
+          sudo apt update
+          sudo apt install -y python3-pytest python3-colcon-common-extensions
+
+      - name: Create ROS 2 workspace
+        run: |
+          mkdir -p ~/ci_ws/src
+          cp -r $GITHUB_WORKSPACE/src/final_px4_hypervisor ~/ci_ws/src/final_px4_hypervisor
+
+      - name: Build package
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd ~/ci_ws
+          colcon build --packages-select final_px4_hypervisor --event-handlers console_direct+
+
+      - name: Run regression tests
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd ~/ci_ws
+          source install/setup.bash
+          python3 src/final_px4_hypervisor/test/test_hypervisor_logic.py
+          python3 src/final_px4_hypervisor/test/test_scenarios.py
