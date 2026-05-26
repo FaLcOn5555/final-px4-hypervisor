@@ -18,7 +18,8 @@ source install/setup.bash
 echo "[4/4] Running regression tests..."
 python3 src/final_px4_hypervisor/test/test_hypervisor_logic.py
 python3 src/final_px4_hypervisor/test/test_scenarios.py
-
+echo "[Extra] Running readable scenario demo..."
+python3 src/final_px4_hypervisor/final_px4_hypervisor/scenario_demo.py
 echo "============================================="
 echo " Regression testing completed successfully "
 echo "============================================="
